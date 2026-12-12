@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Net Liquidity Agent</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#153a3b;--sub:#506967;--green:#087967;--paper:#f6f6f0;--line:#d5ded6;--coral:#b84d31;--cream:#ffefdb;--gold:#98500a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.56 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#153a3b;color:#fafaf3}
+header>div,main{width:min(1140px,94%);margin:auto}
+header>div,.row,nav,form{display:flex;align-items:center;gap:14px}
+header>div{height:62px}header strong{font-size:17px;font-weight:600;letter-spacing:.2px}
+header span{font-size:13px;margin-left:auto;color:#d6e8de} header svg{width:39px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:transparent;transition:background .16s;border-radius:5px;padding:8px 13px;white-space:nowrap}
+header button{border:1px solid #92b2ab;font-size:13px;padding:4px 11px}
+nav{gap:3px;flex-wrap:wrap;padding:16px 0 12px}
+nav button{font-weight:600;font-size:14px;color:var(--sub)}
+nav button:hover{background:#e4ebe5}
+nav button[aria-pressed=true],form button{color:white;background:#176655}
+form{margin:16px 0 0;gap:8px}input{background:white;border:1px solid #acbeb7;min-width:0;border-radius:5px;padding:10px 14px;flex:1}
+form button{padding:11px 24px} form button:disabled{opacity:.5}
+.paper{background:#fffefa;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.question{background:#eef2eb;font-size:15px;padding:13px 25px;border-bottom:1px solid var(--line);display:flex;gap:15px;align-items:baseline;justify-content:space-between}
+.tag,.label{font-size:12px;font-weight:600;letter-spacing:.055em;text-transform:uppercase;color:var(--green)}
+.tag{white-space:nowrap}.main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)}
+.left,aside{padding:24px 28px 22px;min-width:0}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;gap:13px}
+h1,h2,h3,p{margin:0}h1{font:normal 33px/1.22 Georgia,"Microsoft YaHei",serif;letter-spacing:-.6px;margin:7px 0 12px;text-wrap:balance}
+html[lang=zh-Hans] h1{font-size:28px;font-weight:600;line-height:1.38}
+h2{font-size:17px;font-weight:600}h3{font-size:15px;font-weight:600}
+p{color:var(--sub)}.intro{min-height:44px}
+.num{font:normal 33px/1.15 Georgia,serif;letter-spacing:-.8px}.label+.num{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}
+td,th{border-bottom:1px solid #dfe6df;padding:8px 0}th{font-size:12px;font-weight:500;color:var(--sub)}
+td:first-child,th:first-child{text-align:left}tr:last-child td{border:none}
+em{font-style:normal;color:var(--green);font-weight:600}
+.caption,.legend,small,footer{color:var(--sub);font-size:13px}.legend{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+figure{margin:12px 0 0}figure svg{width:100%;display:block;overflow:visible}svg text{font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;font-size:13px}
+.note{padding:13px 16px;background:#edf5ef;border-radius:6px;font-size:14px}.warn{background:var(--cream);color:#84451d}.neg{color:var(--coral)}
+details{border-top:1px solid var(--line);padding:13px 26px}
+summary{cursor:pointer;font-weight:600;font-size:14px}summary span{font-weight:400;color:var(--sub);margin-left:12px}
+.step{display:grid;grid-template-columns:125px 1fr;gap:12px;padding:7px 0;font-size:14px;border-bottom:1px solid #e0e6df}
+.step b{color:var(--green);font-family:Consolas,monospace}details p{margin-top:12px;overflow-wrap:anywhere}
+.bottom{display:grid;grid-template-columns:1.25fr 1fr;gap:42px;padding:23px 3px 12px}
+.bottom h2{margin-bottom:7px}.bottom table{font-size:14px}.bottom td{padding:6px 0}
+.bottom p{font-size:14px}
+.line{display:grid;grid-template-columns:82px 1fr 56px;align-items:center;gap:14px;margin:12px 0;font-size:14px}
+.track{height:9px;background:#dfe6de}.track i{display:block;height:100%;background:var(--green)}
+.line b{text-align:right}footer{border-top:1px solid var(--line);margin-top:8px;padding:13px 0 35px}a{color:var(--green)}
+@media(max-width:820px){.main,.bottom{grid-template-columns:1fr}.bottom{gap:20px}.question{display:block}.tag{display:block;margin-top:5px}aside{border-left:0;border-top:1px solid var(--line)}nav button{padding:7px 9px}header span{font-size:11px}.left,aside{padding:18px}.left h1{font-size:26px}header strong{font-size:15px}header>div{gap:8px}.main .intro{min-height:0}.step{grid-template-columns:1fr;gap:3px}}
+@media(max-width:520px){header span{display:none}header button{margin-left:auto}.question,details{padding:12px 16px}.bottom table{font-size:12px}.bottom th{font-size:11px}.num{font-size:29px}.left h1,html[lang=zh-Hans] h1{font-size:23px}svg text{font-size:17px}.legend{font-size:11px}form button{padding:10px 13px}summary span{display:block;margin-left:0}}
+</style>
+<header><div><svg viewBox="0 0 40 32" fill="none" stroke="#91ddc9" stroke-width="2.8" aria-hidden="true"><path d="M1 12C12 -2 21 25 39 5M1 19C12 5 21 32 39 12M1 26C12 12 21 39 39 19"/></svg><strong>Net Liquidity Agent</strong><span id="mode"></span><button id="language"></button></div></header>
+<main>
+<div id="live"></div><nav id="tabs"></nav>
+<article class="paper" id="view" aria-live="polite"></article>
+<div class="bottom" id="metrics"></div><footer id="footer"></footer>
+</main>
+<script>
+const data=/*BUNDLE*/;
+const $=id=>document.getElementById(id);
+let cn=true,index=0,current=data.cases[0];
+const T=(zh,en)=>cn?zh:en, nf=(v,d=3)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}), sign=(v,d=3)=>(v>0?'+':'')+nf(v,d);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const green='#087967',rust='#b84d31',navy='#153a3b',mute='#506967';
+function table(cols,rows){return '<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function text(x,y,s,color=mute,a='start'){return '<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+a+'">'+s+'</text>'}
+function rule(x,y,X,Y,c='#d5ded6',dash=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>'}
+function box(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="2"/>'}
+function svg(s,alt,leg=''){return '<figure><svg role="img" aria-label="'+alt+'" viewBox="0 0 600 204">'+s+'</svg><div class="legend">'+leg+'</div></figure>'}
+function contribution(parts,change){
+ let names=['WALCL','TGA','RRP',T('净变化','Net change')],v=[...Object.values(parts),change],m=Math.max(...v.map(Math.abs),.01),s='';
+ const zero=321;
+ v.forEach((n,i)=>{let y=28+i*47,w=Math.max(Math.abs(n)/m*195,1);s+=text(0,y+5,names[i],navy)+box(n<0?zero-w:zero,y-10,w,20,i===3?navy:n<0?rust:green)+text(599,y+5,sign(n),n<0?rust:navy,'end')});
+ return svg(s+rule(zero,4,zero,193,'#a9bcb2')+rule(0,146,600,146),T('三项对净流动性变化的贡献','Contributions to the change'),T('左侧减少，右侧增加。单位为十亿美元。','Negative to the left, positive to the right. USD bn.'))}
+function chart(s,f,r){
+ const p=[s.net,...f.path.map(v=>v.net)],vals=[...p,f.low,f.high,...(r?[r.actual.net]:[])].filter(Number.isFinite);
+ let lo=Math.floor(Math.min(...vals)/25)*25-10,hi=Math.ceil(Math.max(...vals)/25)*25+10;
+ const X=i=>65+i*490/(p.length-1),Y=v=>168-(v-lo)*152/(hi-lo);
+ let z='';
+ for(let i=0;i<4;i++){let v=lo+(hi-lo)*i/3,y=Y(v);z+=rule(63,y,574,y)+text(51,y+4,nf(v,0),mute,'end')}
+ if(f.low!=null)z+=box(543,Y(f.high),24,Y(f.low)-Y(f.high),'#c2e4d6');
+ z+=rule(65,Y(s.net),572,Y(s.net),mute,'5 4');
+ z+='<polyline fill="none" stroke="'+green+'" stroke-width="3.5" stroke-linejoin="round" points="'+p.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>';
+ p.forEach((v,i)=>{z+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(i===f.h?5:2.6)+'" fill="'+green+'"/>'});
+ if(r){let y=Y(r.actual.net);z+=rule(555,Y(f.blend),555,y,rust,'3 3')+'<circle cx="555" cy="'+y+'" r="6" fill="'+rust+'" stroke="white" stroke-width="2"/>'}
+ for(let i of [0,Math.floor(f.h/2),f.h])z+=text(X(i),193,(i?f.path[i-1].date:s.date).slice(5),mute,'middle');
+ return svg(z,T('净流动性预测路径','Projected net liquidity'),'<em>━ '+T('等权预测','Blend')+'</em><span>┄ '+T('全部不变','Flat')+'</span><span>▐ '+T('目标区间','Target band')+'</span>'+(r?'<b class="neg">● '+T('实际','Actual')+'</b>':''))}
+function side(s,r){
+ let rows=Object.keys(s.values).map(k=>[k,s.dates[k],nf(s.values[k])]);
+ let out='<section><div class="label">'+(current.parts?T('期末净流动性','Ending net liquidity'):current.forecast?T('起点净流动性','Origin net liquidity'):T('净流动性','Net liquidity'))+' · '+s.date+'</div><div class="num">$'+nf(s.net)+' bn</div></section>'+table([T('分项','Series'),T('观测日','Observed'),T('余额','USD bn')],rows);
+ if(r)out+='<h3>'+T('误差贡献','Error contributions')+'</h3>'+table(['WALCL','− TGA','− RRP'],[Object.values(r.parts).map(v=>sign(v))]);
+ return out}
+function display(){
+ document.documentElement.lang=cn?'zh-Hans':'en';$('language').textContent=T('English','中文');$('mode').textContent=(data.live?T('本地代理','Local agent'):T('已录制的模型调用','Recorded model runs'))+'   /   USD bn';
+ let labels=T(['变化归因','十日预测','到期复盘','数据过期','最新截面','最大误差','任务误判'],['Drivers','10-day forecast','Review','Stale data','Latest snapshot','Largest miss','Routing error']);
+ $('tabs').innerHTML=labels.map((s,i)=>'<button aria-pressed="'+(index===i)+'" onclick="selectCase('+i+')">'+s+'</button>').join('');
+ if(data.live&&!$('ask')){$('live').innerHTML='<form id="ask"><input id="q" required aria-label="Question"><button id="submit"></button></form>';$('ask').onsubmit=ask}
+ if(data.live){$('q').placeholder=T('输入中英文问题，日期格式为 YYYY-MM-DD','Ask about a YYYY-MM-DD date and 5, 10 or 15 weekdays');$('submit').textContent=T('运行','Run')}
+ const c=current,s=c.snapshot,f=c.forecast,r=c.review,p=c.plan;
+ let title='',intro='',figure='',info='',message='',warning=false;
+ if(s)info=side(s,r);
+ if(index===6){
+  warning=true;title=T('问的是余额，模型却选了预测','The user asked for a level. The model chose forecast.');
+  intro=T('题目用公式描述了净流动性。正确任务是查询 9 月 16 日的余额。下图展示错误任务生成的路径，不能拿它回答原问题。','The question spells out the formula. The correct tool was status. The chart shows the wrong task executed successfully.');
+  figure=chart(s,f);message=T('这是修正前的原始记录。新版会检查三项相减的余额问题，可在本地应用重新运行。','This is the original failure. The updated agent checks balance identities. Rerun this question in the local app.');
+ }else if(r){
+  title=T('预测'+(r.error>0?'低估':'高估')+'了 '+nf(Math.abs(r.error)*10,2)+' 亿美元','The forecast was $'+nf(Math.abs(r.error))+'bn too '+(r.error>0?'low':'high'));
+  intro=T(f.target+' 的实际值为 '+nf(r.actual.net)+'，预测为 '+nf(f.blend)+'。按实际值减预测值分解，最大误差来自 ',f.target+' closed at '+nf(r.actual.net)+' vs '+nf(f.blend)+' forecast. The biggest source of error was ')+Object.keys(r.parts).sort((a,b)=>Math.abs(r.parts[b])-Math.abs(r.parts[a]))[0]+'.';
+  if(r.direction_correct!==undefined)intro+=T(' 方向判断'+(r.direction_correct?'正确。':'错误。'),' Direction '+(r.direction_correct?'matched.':'missed.'));
+  figure=chart(s,f,r);
+  warning=!r.inside;message=T('不变基线的绝对误差为 ','Absolute error for the flat baseline was ')+nf(Math.abs(r.flat_error))+T('。实际值',' bn. The outcome was ')+(r.inside?T('落在估算区间内。','inside the band.'):T('超出了估算区间。','outside the band.'));
+ }else if(f){
+  title=T(f.h+' 个工作日后预计为 '+nf(f.blend),f.h+'-weekday estimate of $'+nf(f.blend)+'bn');
+  intro=T('目标日 '+f.target+'，相对起点变化 '+sign(f.blend-s.net)+'。假设美联储总资产和隔夜逆回购持平。','Target '+f.target+' with a change of '+sign(f.blend-s.net)+'bn. Fed assets and overnight reverse repos stay flat.');
+  figure=chart(s,f);
+  info+=table([T('日历法','Calendar'),T('季节法','Seasonal'),T('等权','Blend')],[[nf(f.calendar),nf(f.seasonal),nf(f.blend)]]);
+  message=T('用 '+f.calibration_n+' 个历史 TGA 残差估算的目标区间为 ','Target band from '+f.calibration_n+' prior TGA errors runs from ')+nf(f.low)+' – '+nf(f.high)+'.';
+  if(c.reason){message=esc(c.reason);warning=true}
+ }else if(c.parts){
+  let lead=Object.keys(c.parts).sort((a,b)=>Math.abs(c.parts[b])-Math.abs(c.parts[a]))[0];
+  title=T(p.h+' 天内净流动性'+(c.change<0?'减少':'增加')+' '+nf(Math.abs(c.change)*10,2)+' 亿美元','Net liquidity '+(c.change<0?'fell':'rose')+' $'+nf(Math.abs(c.change))+'bn in '+p.h+' weekdays');
+  intro=T(c.previous.date+' 至 '+s.date+'，绝对贡献最大的是 '+lead+'。图中已计入各项在公式中的正负号。',c.previous.date+' to '+s.date+'. '+lead+' had the largest absolute effect. Bars show signed contributions to the change.');
+  figure=contribution(c.parts,c.change);
+  message=T('期初 '+nf(c.previous.net)+'，期末 '+nf(s.net)+'。三项贡献相加与净变化一致。','From '+nf(c.previous.net)+' to '+nf(s.net)+'. The three contributions reconcile to the total.');
+ }else if(s&&c.reason){
+  title=T('保留现况，暂停后续分析','Snapshot available. Further analysis withheld.');
+  const old=c.reason.startsWith('Last auction');
+  intro=old?T('12 月的余额数据齐全，但拍卖公告停在 10 月 15 日。不能把过期的发行安排当作 12 月的日历。','December balance data are available. The auction file stops on October 15, so the issuance calendar is too old.'):esc(c.reason);
+  if(old){let day=c.reason.split(' ')[3],anchor=s.dates.TGA;let age=Math.round((Date.parse(anchor)-Date.parse(day))/86400000);
+   intro=T('余额可以核实，但拍卖公告停在 '+day+'。不能用过期的发行安排生成预测。','Balance data are available. Auction announcements stop at '+day+', leaving the issuance calendar out of date.');
+   figure='<br>'+table([T('检查项','Check'),T('日期或期限','Date or limit')],[[T('最新拍卖公告','Last announcement'),day],[T('TGA 锚点','TGA anchor'),anchor],[T('最大允许间隔','Maximum age'),'7 '+T('天','days')],[T('实际间隔','Actual age'),'<b class="neg">'+age+' '+T('天','days')+'</b>']])}
+  warning=true;message=old?T('恢复预测需要更新拍卖记录。现况计算只需要三项余额。','Refresh the auction history to resume forecasts. The snapshot needs only three balances.'):esc(c.reason)
+ }else if(s){
+  title=T('净流动性为 '+nf(s.net*10,2)+' 亿美元','Net liquidity was $'+nf(s.net)+'bn');
+  intro=T('按模型在该日允许使用的最近观测值计算。每个分项的日期可以不同。','Each input uses the latest eligible record under the model’s reporting lags.');
+  figure='<br><div class="num">'+nf(s.values.WALCL)+' − '+nf(s.values.TGA)+' − '+nf(s.values.RRP)+'</div>';
+  message=T('按百万美元重新计算后，结果一致。','The result matches a second calculation in integer millions.');
+ }else{title=T('需要调整问题','Check the request');intro=esc(c.answer);warning=true;info='<p>'+T('每次只问一项任务，输入一个日期和 5、10 或 15 个工作日。','Ask one question with one date and a 5, 10 or 15 weekday horizon.')+'</p>'}
+ const label=(index>=0?T('已记录','Recorded'):T('本次运行','This run'))+' · '+(p.mode==='llm'?(index>=0?'Qwen':T('本地模型','Local LLM')):p.mode);
+ $('view').innerHTML='<div class="question"><span>'+esc(c.question)+'</span><span class="tag">'+label+'</span></div><div class="main"><div class="left"><div class="label">'+T('所选任务','Selected task')+' / '+esc(p.intent)+' · '+(index===6?T('意图错误','WRONG INTENT'):esc(c.status))+'</div><h1>'+title+'</h1><p class="intro">'+intro+'</p>'+figure+'</div><aside>'+info+(message?'<div class="note '+(warning?'warn':'')+'">'+message+'</div>':'')+'</aside></div><details><summary>'+T('查看代理执行记录','Inspect the tool trace')+' <span>'+c.trace.length+T(' 步',' steps')+'</span></summary>'+c.trace.map(i=>'<div class="step"><b>'+esc(i.tool)+'</b>'+esc(i.detail)+'</div>').join('')+'<p>'+esc(c.answer)+'</p></details>';
+ let h=data.summary.horizons;let rows=Object.entries(h).map(([k,x])=>[k+T(' 天','d'),x.n,...['flat','calendar','seasonal','blend'].map(m=>{let s=nf(x.mae[m],2);return x.mae[m]===Math.min(...Object.values(x.mae))?'<em>'+s+'</em>':s}),nf(x.coverage*100,1)+'%']);
+ $('metrics').innerHTML='<section><h2>'+T('244 次历史回放 · 平均绝对误差','244 historical forecasts · Mean absolute error')+'</h2>'+table(T(['期限','样本','不变','日历','季节','等权','区间覆盖'],['Term','N','Flat','Calendar','Seasonal','Blend','Coverage']),rows)+'<small>'+T('绿色为每行最低误差。覆盖率指实际值落入等权模型区间的比例。','Green marks the lowest error. Coverage uses the blend’s TGA-based band.')+'</small></section><section><h2>'+T('36 道中英文新题 · 计划完全正确','36 new bilingual prompts · Exact plans')+'</h2>'+[['Qwen',data.routing.llm],[T('规则','Rules'),data.routing.rules]].map(([k,v])=>'<div class="line"><span>'+k+'</span><div class="track"><i style="width:'+v/36*100+'%;background:'+(k==='Qwen'?green:'#7a9692')+'"></i></div><b>'+v+' / 36</b></div>').join('')+'<p>'+T('任务、日期和期限须全部正确。选对工具不代表预测一定准确。','Intent, date and horizon must all match. Correct routing alone says nothing about forecast accuracy.')+'</p></section>';
+ $('footer').innerHTML=T('历史截面取自 2026-12-09 保存的文件。采用简化发布时间，可能含事后修订。单位为十亿美元。','Frozen files captured Dec 9, 2026. The replay assumes reporting lags and may include revisions. Values in USD billions.')+' &nbsp; <a href="https://fred.stlouisfed.org/series/WALCL">WALCL</a> · <a href="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/">TGA</a> · <a href="https://fred.stlouisfed.org/series/RRPONTSYD">RRP</a>';
+}
+function selectCase(i){index=i;current=data.cases[i];display();if(data.live)$('q').value=current.question}
+async function ask(event){event.preventDefault();const btn=$('submit');btn.disabled=true;btn.textContent='…';try{const response=await fetch('/ask',{method:'POST',body:JSON.stringify({question:$('q').value})});if(!response.ok)throw Error('Request failed');current=await response.json();index=-1;display()}catch(e){btn.textContent=T('请求失败，重试','Retry')}finally{btn.disabled=false}}
+$('language').onclick=()=>{cn=!cn;display()};display();
+</script></html>

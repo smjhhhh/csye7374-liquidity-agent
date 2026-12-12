@@ -1,0 +1,529 @@
+[
+  {
+    "question": "What drove the 5-day change on 2026-09-18?",
+    "plan": {
+      "intent": "drivers",
+      "as_of": "2026-09-18",
+      "h": 5,
+      "mode": "rules"
+    },
+    "status": "ok",
+    "trace": [
+      {
+        "tool": "plan",
+        "detail": "rules / drivers"
+      },
+      {
+        "tool": "as_of",
+        "detail": "2026-09-18 / WALCL +2 calendar days / TGA prior close / RRP same day"
+      },
+      {
+        "tool": "verify",
+        "detail": "Recomputed in integer USD millions. Net 5,773.297 bn."
+      },
+      {
+        "tool": "compare",
+        "detail": "Reconstruct 2026-09-11 under the same release rules."
+      },
+      {
+        "tool": "reconcile",
+        "detail": "Three contributions sum to -143.957 bn."
+      }
+    ],
+    "unit": "USD bn",
+    "snapshot": {
+      "date": "2026-09-18",
+      "values": {
+        "WALCL": 6746.548,
+        "TGA": 972.675,
+        "RRP": 0.576
+      },
+      "dates": {
+        "WALCL": "2026-09-16",
+        "TGA": "2026-09-17",
+        "RRP": "2026-09-18"
+      },
+      "net": 5773.297,
+      "basis": "decision"
+    },
+    "previous": {
+      "date": "2026-09-11",
+      "values": {
+        "WALCL": 6740.619,
+        "TGA": 818.11,
+        "RRP": 5.255
+      },
+      "dates": {
+        "WALCL": "2026-09-09",
+        "TGA": "2026-09-10",
+        "RRP": "2026-09-11"
+      },
+      "net": 5917.254,
+      "basis": "decision"
+    },
+    "parts": {
+      "WALCL": 5.929000000000087,
+      "TGA": -154.56499999999994,
+      "RRP": 4.679
+    },
+    "change": -143.95700000000033,
+    "answer": "2026-09-18 net liquidity was $5,773.297bn in the replay. Change since 2026-09-11 was -143.957bn. TGA had the largest absolute contribution. WALCL +5.929 / TGA -154.565 / RRP +4.679 (USD bn)."
+  },
+  {
+    "question": "Forecast liquidity for 10 weekdays from 2026-09-18.",
+    "plan": {
+      "intent": "forecast",
+      "as_of": "2026-09-18",
+      "h": 10,
+      "mode": "rules"
+    },
+    "status": "ok",
+    "trace": [
+      {
+        "tool": "plan",
+        "detail": "rules / forecast"
+      },
+      {
+        "tool": "as_of",
+        "detail": "2026-09-18 / WALCL +2 calendar days / TGA prior close / RRP same day"
+      },
+      {
+        "tool": "verify",
+        "detail": "Recomputed in integer USD millions. Net 5,773.297 bn."
+      },
+      {
+        "tool": "auction_check",
+        "detail": "Require an announcement within 7 calendar days of the TGA anchor."
+      },
+      {
+        "tool": "forecast",
+        "detail": "2026-09-17 TGA anchor / 10 weekdays from 2026-09-18 / target 2026-10-02"
+      },
+      {
+        "tool": "verify",
+        "detail": "Calendar flows, 50/50 blend, target date and net liquidity change reconcile."
+      },
+      {
+        "tool": "interval",
+        "detail": "146 earlier TGA residuals. Reverse quantiles for net liquidity."
+      }
+    ],
+    "unit": "USD bn",
+    "snapshot": {
+      "date": "2026-09-18",
+      "values": {
+        "WALCL": 6746.548,
+        "TGA": 972.675,
+        "RRP": 0.576
+      },
+      "dates": {
+        "WALCL": "2026-09-16",
+        "TGA": "2026-09-17",
+        "RRP": "2026-09-18"
+      },
+      "net": 5773.297,
+      "basis": "decision"
+    },
+    "forecast": {
+      "target": "2026-10-02",
+      "h": 10,
+      "anchor": "2026-09-17",
+      "last_auction": "2026-09-17",
+      "flat": 5773.297,
+      "calendar": 5802.362917666666,
+      "seasonal": 5761.986,
+      "blend": 5782.174458833333,
+      "tga": 963.7975411666666,
+      "path": [
+        {
+          "date": "2026-09-21",
+          "calendar": 984.4632674333333,
+          "seasonal": 970.3789999999999,
+          "blend": 977.4211337166666,
+          "debt": 0.0,
+          "nondebt": -6.261996333333291,
+          "net": 5768.550866283333
+        },
+        {
+          "date": "2026-09-22",
+          "calendar": 957.5228852333333,
+          "seasonal": 988.0039999999999,
+          "blend": 972.7634426166667,
+          "debt": -32.001382199999966,
+          "nondebt": 5.060999999999997,
+          "net": 5773.208557383333
+        },
+        {
+          "date": "2026-09-23",
+          "calendar": 965.9511336666667,
+          "seasonal": 947.0449999999998,
+          "blend": 956.4980668333333,
+          "debt": 0.0,
+          "nondebt": 8.4282484333333,
+          "net": 5789.473933166666
+        },
+        {
+          "date": "2026-09-24",
+          "calendar": 948.5070313,
+          "seasonal": 923.656,
+          "blend": 936.08151565,
+          "debt": -15.001473600000054,
+          "nondebt": -2.4426287666666298,
+          "net": 5809.8904843499995
+        },
+        {
+          "date": "2026-09-25",
+          "calendar": 970.5647329333333,
+          "seasonal": 926.6199999999999,
+          "blend": 948.5923664666666,
+          "debt": 28.0,
+          "nondebt": -5.942298366666691,
+          "net": 5797.379633533334
+        },
+        {
+          "date": "2026-09-28",
+          "calendar": 970.6893824666666,
+          "seasonal": 951.8699999999999,
+          "blend": 961.2796912333333,
+          "debt": 0.0,
+          "nondebt": 0.12464953333330205,
+          "net": 5784.692308766666
+        },
+        {
+          "date": "2026-09-29",
+          "calendar": 962.7136228,
+          "seasonal": 971.2069999999999,
+          "blend": 966.9603113999999,
+          "debt": 0.0,
+          "nondebt": -7.975759666666636,
+          "net": 5779.0116886
+        },
+        {
+          "date": "2026-09-30",
+          "calendar": 992.3427866666667,
+          "seasonal": 1004.685,
+          "blend": 998.5138933333333,
+          "debt": 44.99967939999999,
+          "nondebt": -15.370515533333288,
+          "net": 5747.458106666667
+        },
+        {
+          "date": "2026-10-01",
+          "calendar": 942.2985394666667,
+          "seasonal": 984.911,
+          "blend": 963.6047697333333,
+          "debt": 0.0,
+          "nondebt": -50.044247200000015,
+          "net": 5782.367230266666
+        },
+        {
+          "date": "2026-10-02",
+          "calendar": 943.6090823333334,
+          "seasonal": 983.9859999999999,
+          "blend": 963.7975411666666,
+          "debt": 0.0,
+          "nondebt": 1.3105428666666488,
+          "net": 5782.174458833333
+        }
+      ],
+      "low": 5725.3037027499995,
+      "high": 5830.5941044,
+      "calibration_n": 146
+    },
+    "answer": "2026-10-02 forecast $5,782.174bn (+8.877bn). WALCL and RRP held flat. TGA-based band 5,725.304 to 5,830.594bn."
+  },
+  {
+    "question": "Review the 10-day forecast made on 2026-09-18.",
+    "plan": {
+      "intent": "review",
+      "as_of": "2026-09-18",
+      "h": 10,
+      "mode": "rules"
+    },
+    "status": "ok",
+    "trace": [
+      {
+        "tool": "plan",
+        "detail": "rules / review"
+      },
+      {
+        "tool": "as_of",
+        "detail": "2026-09-18 / WALCL +2 calendar days / TGA prior close / RRP same day"
+      },
+      {
+        "tool": "verify",
+        "detail": "Recomputed in integer USD millions. Net 5,773.297 bn."
+      },
+      {
+        "tool": "auction_check",
+        "detail": "Require an announcement within 7 calendar days of the TGA anchor."
+      },
+      {
+        "tool": "forecast",
+        "detail": "2026-09-17 TGA anchor / 10 weekdays from 2026-09-18 / target 2026-10-02"
+      },
+      {
+        "tool": "verify",
+        "detail": "Calendar flows, 50/50 blend, target date and net liquidity change reconcile."
+      },
+      {
+        "tool": "interval",
+        "detail": "146 earlier TGA residuals. Reverse quantiles for net liquidity."
+      },
+      {
+        "tool": "score",
+        "detail": "Open target observations only after fixing the estimate."
+      },
+      {
+        "tool": "reconcile",
+        "detail": "Signed errors sum to +88.175 bn."
+      },
+      {
+        "tool": "direction",
+        "detail": "Direction matched. Predicted +8.877bn, realized +97.052bn."
+      }
+    ],
+    "unit": "USD bn",
+    "snapshot": {
+      "date": "2026-09-18",
+      "values": {
+        "WALCL": 6746.548,
+        "TGA": 972.675,
+        "RRP": 0.576
+      },
+      "dates": {
+        "WALCL": "2026-09-16",
+        "TGA": "2026-09-17",
+        "RRP": "2026-09-18"
+      },
+      "net": 5773.297,
+      "basis": "decision"
+    },
+    "forecast": {
+      "target": "2026-10-02",
+      "h": 10,
+      "anchor": "2026-09-17",
+      "last_auction": "2026-09-17",
+      "flat": 5773.297,
+      "calendar": 5802.362917666666,
+      "seasonal": 5761.986,
+      "blend": 5782.174458833333,
+      "tga": 963.7975411666666,
+      "path": [
+        {
+          "date": "2026-09-21",
+          "calendar": 984.4632674333333,
+          "seasonal": 970.3789999999999,
+          "blend": 977.4211337166666,
+          "debt": 0.0,
+          "nondebt": -6.261996333333291,
+          "net": 5768.550866283333
+        },
+        {
+          "date": "2026-09-22",
+          "calendar": 957.5228852333333,
+          "seasonal": 988.0039999999999,
+          "blend": 972.7634426166667,
+          "debt": -32.001382199999966,
+          "nondebt": 5.060999999999997,
+          "net": 5773.208557383333
+        },
+        {
+          "date": "2026-09-23",
+          "calendar": 965.9511336666667,
+          "seasonal": 947.0449999999998,
+          "blend": 956.4980668333333,
+          "debt": 0.0,
+          "nondebt": 8.4282484333333,
+          "net": 5789.473933166666
+        },
+        {
+          "date": "2026-09-24",
+          "calendar": 948.5070313,
+          "seasonal": 923.656,
+          "blend": 936.08151565,
+          "debt": -15.001473600000054,
+          "nondebt": -2.4426287666666298,
+          "net": 5809.8904843499995
+        },
+        {
+          "date": "2026-09-25",
+          "calendar": 970.5647329333333,
+          "seasonal": 926.6199999999999,
+          "blend": 948.5923664666666,
+          "debt": 28.0,
+          "nondebt": -5.942298366666691,
+          "net": 5797.379633533334
+        },
+        {
+          "date": "2026-09-28",
+          "calendar": 970.6893824666666,
+          "seasonal": 951.8699999999999,
+          "blend": 961.2796912333333,
+          "debt": 0.0,
+          "nondebt": 0.12464953333330205,
+          "net": 5784.692308766666
+        },
+        {
+          "date": "2026-09-29",
+          "calendar": 962.7136228,
+          "seasonal": 971.2069999999999,
+          "blend": 966.9603113999999,
+          "debt": 0.0,
+          "nondebt": -7.975759666666636,
+          "net": 5779.0116886
+        },
+        {
+          "date": "2026-09-30",
+          "calendar": 992.3427866666667,
+          "seasonal": 1004.685,
+          "blend": 998.5138933333333,
+          "debt": 44.99967939999999,
+          "nondebt": -15.370515533333288,
+          "net": 5747.458106666667
+        },
+        {
+          "date": "2026-10-01",
+          "calendar": 942.2985394666667,
+          "seasonal": 984.911,
+          "blend": 963.6047697333333,
+          "debt": 0.0,
+          "nondebt": -50.044247200000015,
+          "net": 5782.367230266666
+        },
+        {
+          "date": "2026-10-02",
+          "calendar": 943.6090823333334,
+          "seasonal": 983.9859999999999,
+          "blend": 963.7975411666666,
+          "debt": 0.0,
+          "nondebt": 1.3105428666666488,
+          "net": 5782.174458833333
+        }
+      ],
+      "low": 5725.3037027499995,
+      "high": 5830.5941044,
+      "calibration_n": 146
+    },
+    "review": {
+      "actual": {
+        "date": "2026-10-02",
+        "values": {
+          "WALCL": 6743.031,
+          "TGA": 871.181,
+          "RRP": 1.501
+        },
+        "dates": {
+          "WALCL": "2026-09-30",
+          "TGA": "2026-10-02",
+          "RRP": "2026-10-02"
+        },
+        "net": 5870.349,
+        "basis": "outcome"
+      },
+      "error": 88.17454116666704,
+      "parts": {
+        "WALCL": -3.5169999999998254,
+        "TGA": 92.6165411666666,
+        "RRP": -0.9249999999999999
+      },
+      "flat_error": 97.05200000000059,
+      "inside": false,
+      "predicted_change": 8.877458833333549,
+      "realized_change": 97.05200000000059,
+      "direction_correct": true
+    },
+    "answer": "2026-10-02 realized $5,870.349bn vs forecast $5,782.174bn. Actual minus forecast +88.175bn. WALCL -3.517 / TGA +92.617 / RRP -0.925 (USD bn). Direction matched. Predicted +8.877bn, realized +97.052bn."
+  },
+  {
+    "question": "Forecast liquidity for 5 days from 2026-12-08.",
+    "plan": {
+      "intent": "forecast",
+      "as_of": "2026-12-08",
+      "h": 5,
+      "mode": "rules"
+    },
+    "status": "partial",
+    "trace": [
+      {
+        "tool": "plan",
+        "detail": "rules / forecast"
+      },
+      {
+        "tool": "as_of",
+        "detail": "2026-12-08 / WALCL +2 calendar days / TGA prior close / RRP same day"
+      },
+      {
+        "tool": "verify",
+        "detail": "Recomputed in integer USD millions. Net 5,851.545 bn."
+      },
+      {
+        "tool": "auction_check",
+        "detail": "Require an announcement within 7 calendar days of the TGA anchor."
+      },
+      {
+        "tool": "withhold",
+        "detail": "Last auction announcement 2026-10-15 is 53 days old at the 2026-12-07 TGA anchor. Limit 7 days. Refresh the auction history before forecasting."
+      }
+    ],
+    "unit": "USD bn",
+    "snapshot": {
+      "date": "2026-12-08",
+      "values": {
+        "WALCL": 6737.773,
+        "TGA": 885.747,
+        "RRP": 0.481
+      },
+      "dates": {
+        "WALCL": "2026-12-02",
+        "TGA": "2026-12-07",
+        "RRP": "2026-12-08"
+      },
+      "net": 5851.545,
+      "basis": "decision"
+    },
+    "reason": "Last auction announcement 2026-10-15 is 53 days old at the 2026-12-07 TGA anchor. Limit 7 days. Refresh the auction history before forecasting.",
+    "answer": "2026-12-08 net liquidity was $5,851.545bn in the replay. Forecast withheld. Last auction announcement 2026-10-15 is 53 days old at the 2026-12-07 TGA anchor. Limit 7 days. Refresh the auction history before forecasting."
+  },
+  {
+    "question": "What was net liquidity on 2026-12-08?",
+    "plan": {
+      "intent": "status",
+      "as_of": "2026-12-08",
+      "h": 5,
+      "mode": "rules"
+    },
+    "status": "ok",
+    "trace": [
+      {
+        "tool": "plan",
+        "detail": "rules / status"
+      },
+      {
+        "tool": "as_of",
+        "detail": "2026-12-08 / WALCL +2 calendar days / TGA prior close / RRP same day"
+      },
+      {
+        "tool": "verify",
+        "detail": "Recomputed in integer USD millions. Net 5,851.545 bn."
+      }
+    ],
+    "unit": "USD bn",
+    "snapshot": {
+      "date": "2026-12-08",
+      "values": {
+        "WALCL": 6737.773,
+        "TGA": 885.747,
+        "RRP": 0.481
+      },
+      "dates": {
+        "WALCL": "2026-12-02",
+        "TGA": "2026-12-07",
+        "RRP": "2026-12-08"
+      },
+      "net": 5851.545,
+      "basis": "decision"
+    },
+    "answer": "2026-12-08 net liquidity was $5,851.545bn in the replay. WALCL +6,737.773 / TGA +885.747 / RRP +0.481 (USD bn)."
+  }
+]
