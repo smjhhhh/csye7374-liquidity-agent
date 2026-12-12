@@ -1,0 +1,24 @@
+name: Test and reproduce the replay
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Run tests and rebuild offline evidence
+        run: |
+          python -m unittest discover -v
+          python evaluate.py
+          python bands.py
+          git diff --exit-code -- evidence
+          python app.py --export demo.html
+          test -s demo.html
