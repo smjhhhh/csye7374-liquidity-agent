@@ -1,6 +1,6 @@
 # Data and model provenance
 
-The demo reads the four bundled CSVs offline. The download manifest records December 9, 2026, 12:40 local time. Each row represents an observation or an auction. Dates describe the underlying records, and the files contain no historical release timestamps. A replay with assumed reporting lags can still incorporate later revisions.
+The demo reads four CSVs containing public aggregate central bank balances, Treasury cash totals and federal debt auction statistics. It contains no customer accounts, private financial records or personal holdings. The download manifest records December 9, 2026, 12:40 local time. Each row represents an observation or an auction. Dates describe the underlying records, and the files contain no historical release timestamps. A replay with assumed reporting lags can still incorporate later revisions.
 
 | File | Public source | Rows | First and last dates | Conversion to USD billions |
 | --- | --- | ---: | --- | --- |
@@ -32,3 +32,10 @@ The Python standard-library port follows the November 2, 2026 offline copy of th
 During development the original offline module and this port ran on the same snapshot. The comparison used every twentieth DTS observation from January 2019 through October 15, 2026, plus 2020-02-28, 2024-02-29, 2026-09-30, 2026-10-15 and 2026-12-07. Across 103 runs and 2,060 forecast steps the dates matched and the largest absolute difference in calendar, seasonal, blend, debt or non-debt outputs was below 1e-9 billion dollars. The December case checks arithmetic on stale inputs only. Agreement with existing software measures implementation fidelity. Forecast accuracy requires comparison with subsequent observations.
 
 Run `python -m unittest -v test_model` for bundled reference values and a separate test that removes future records and changes unpublished award values. The original private module is unnecessary for these checks.
+
+
+## Attribution
+
+WALCL is published by the Board of Governors of the Federal Reserve System. RRPONTSYD is published by the Federal Reserve Bank of New York. Both series were retrieved through FRED, Federal Reserve Bank of St. Louis. Source links and conversions are in the table above. The [Daily Treasury Statement](https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/) explains the April 2022 change to TGA closing balances. [TreasuryDirect](https://www.treasurydirect.gov/auctions/how-auctions-work/) distinguishes an announced offering from its later issue. The [H.4.1 release schedule](https://www.federalreserve.gov/releases/h41/) documents the weekly timing and holiday exceptions. The program uses simplified lags for historical replay.
+
+The original calendar and seasonal methods came from the student's pre-existing liquidity research. Codex assisted with the Python port, data preparation, tests, experimental analysis and documentation. The separate synthetic prompts in the second evaluation were generated after the planner was frozen. Qwen weights are not distributed here.
