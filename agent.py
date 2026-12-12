@@ -4,7 +4,7 @@ from datetime import date
 import json
 import re
 from engine import Engine, Hold, START, explain, shift
-from planner import plan
+from planner import plan, _slots, PROJECT, REVIEW, TRADE, OTHER
 
 DEMO = [
     "What drove the 5-day change on 2026-09-18?",
@@ -19,6 +19,30 @@ def amounts(parts):
     return " / ".join(f"{k} {v:+,.3f}" for k, v in parts.items())
 
 
+def check_task(question, proposed):
+    """Apply post-evaluation scope checks without changing the frozen planner benchmark."""
+    q = question.casefold()
+    if re.search(r"\b(spx|tesla|tsla|mortgages?|loans?|revenue|earnings)\b|营收|房贷|贷款|特斯拉|标普指数", q):
+        return "unsupported"
+    if proposed == "forecast" and re.search(r"方向.*(?:对|准)|direction.*(?:right|correct)", q):
+        return "review" if _slots(q)[0] else "clarify"
+    # A balance identity with no forward-looking language is a spot calculation.
+    formula = all(re.search(pattern, q) for pattern in (
+        r"walcl|fed(?:eral reserve)? assets|美联储总资产",
+        r"tga|treasury cash|财政部现金",
+        r"rrp|reverse repos?|逆回购",
+        r"minus|subtract|减去|扣除|[−-]\s*(?:tga|rrp)",
+    ))
+    if formula and not any(p.search(q) for p in (PROJECT, REVIEW, TRADE, OTHER)):
+        try:
+            _, _, explicit = _slots(q)
+        except ValueError:
+            return "clarify"
+        if not explicit and not re.search(r"\b(change|difference|trend)\b|变化|趋势|变动", q):
+            return "status"
+    return proposed
+
+
 class Agent:
     def __init__(self, engine=None, *, url=None, model=None):
         self.tools = engine or Engine()
@@ -26,7 +50,17 @@ class Agent:
 
     def ask(self, question):
         request = plan(question, url=self.url, model=self.model)
-        return self.execute(question, request)
+        proposed = request["intent"]
+        intent = check_task(question, proposed)
+        if intent == proposed:
+            return self.execute(question, request)
+        checked = dict(request, intent=intent)
+        if intent == "status":
+            checked["as_of"], checked["h"], _ = _slots(question.casefold())
+        result = self.execute(question, checked)
+        result["proposed_plan"] = request
+        result["trace"].insert(0, dict(tool="scope", detail=f"Planner chose {proposed}. Task check selected {intent}."))
+        return result
 
     def execute(self, question, request):
         """Act on one bounded plan. A tool failure changes which claims may be made."""
@@ -97,11 +131,18 @@ class Agent:
             r = t.score(s, f)
             result["review"] = r
             log("reconcile", f"Signed errors sum to {r['error']:+,.3f} bn.")
+            predicted = f["blend"] - net
+            realized = r["actual"]["net"] - net
+            same = (predicted > 0) - (predicted < 0) == (realized > 0) - (realized < 0)
+            r.update(predicted_change=predicted, realized_change=realized, direction_correct=same)
+            en = f"Direction {'matched' if same else 'missed'}. Predicted {predicted:+,.3f}bn, realized {realized:+,.3f}bn."
+            zh = f"方向判断{'正确' if same else '错误'}。预测变化 {predicted:+,.3f}，实际变化 {realized:+,.3f}。"
+            log("direction", en)
             return finish("ok", f"{f['target']} realized ${r['actual']['net']:,.3f}bn vs forecast "
                           f"${f['blend']:,.3f}bn. Actual minus forecast {r['error']:+,.3f}bn. "
-                          + amounts(r["parts"]) + " (USD bn).",
+                          + amounts(r["parts"]) + " (USD bn). " + en,
                           f"{f['target']} 实际 {r['actual']['net']:,.3f}，预测 {f['blend']:,.3f}，"
-                          f"实际减预测为 {r['error']:+,.3f}。误差分解 " + amounts(r["parts"]) + "，单位为十亿美元。")
+                          f"实际减预测为 {r['error']:+,.3f}。误差分解 " + amounts(r["parts"]) + "，单位为十亿美元。" + zh)
         except Hold as error:
             reason = str(error)
             result["reason"] = reason

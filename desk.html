@@ -104,10 +104,11 @@ function display(){
  if(index===6){
   warning=true;title=T('问的是余额，模型却选了预测','The user asked for a level. The model chose forecast.');
   intro=T('题目用公式描述了净流动性。正确任务是查询 9 月 16 日的余额。下图展示错误任务生成的路径，不能拿它回答原问题。','The question spells out the formula. The correct tool was status. The chart shows the wrong task executed successfully.');
-  figure=chart(s,f);message=T('正确任务为 status。错误选择为 forecast。右侧起点值才是所求的余额。','Expected status, received forecast. The origin value answers the question.');
+  figure=chart(s,f);message=T('这是修正前的原始记录。新版会检查三项相减的余额问题，可在本地应用重新运行。','This is the original failure. The updated agent checks balance identities. Rerun this question in the local app.');
  }else if(r){
   title=T('预测'+(r.error>0?'低估':'高估')+'了 '+nf(Math.abs(r.error)*10,2)+' 亿美元','The forecast was $'+nf(Math.abs(r.error))+'bn too '+(r.error>0?'low':'high'));
   intro=T(f.target+' 的实际值为 '+nf(r.actual.net)+'，预测为 '+nf(f.blend)+'。按实际值减预测值分解，最大误差来自 ',f.target+' closed at '+nf(r.actual.net)+' vs '+nf(f.blend)+' forecast. The biggest source of error was ')+Object.keys(r.parts).sort((a,b)=>Math.abs(r.parts[b])-Math.abs(r.parts[a]))[0]+'.';
+  if(r.direction_correct!==undefined)intro+=T(' 方向判断'+(r.direction_correct?'正确。':'错误。'),' Direction '+(r.direction_correct?'matched.':'missed.'));
   figure=chart(s,f,r);
   warning=!r.inside;message=T('不变基线的绝对误差为 ','Absolute error for the flat baseline was ')+nf(Math.abs(r.flat_error))+T('。实际值',' bn. The outcome was ')+(r.inside?T('落在估算区间内。','inside the band.'):T('超出了估算区间。','outside the band.'));
  }else if(f){
@@ -137,7 +138,7 @@ function display(){
   figure='<br><div class="num">'+nf(s.values.WALCL)+' − '+nf(s.values.TGA)+' − '+nf(s.values.RRP)+'</div>';
   message=T('按百万美元重新计算后，结果一致。','The result matches a second calculation in integer millions.');
  }else{title=T('需要调整问题','Check the request');intro=esc(c.answer);warning=true;info='<p>'+T('每次只问一项任务，输入一个日期和 5、10 或 15 个工作日。','Ask one question with one date and a 5, 10 or 15 weekday horizon.')+'</p>'}
- const label=(index>=0?T('已记录','Recorded'):T('本次运行','This run'))+' · '+(p.mode==='llm'?'Qwen':p.mode);
+ const label=(index>=0?T('已记录','Recorded'):T('本次运行','This run'))+' · '+(p.mode==='llm'?(index>=0?'Qwen':T('本地模型','Local LLM')):p.mode);
  $('view').innerHTML='<div class="question"><span>'+esc(c.question)+'</span><span class="tag">'+label+'</span></div><div class="main"><div class="left"><div class="label">'+T('所选任务','Selected task')+' / '+esc(p.intent)+' · '+(index===6?T('意图错误','WRONG INTENT'):esc(c.status))+'</div><h1>'+title+'</h1><p class="intro">'+intro+'</p>'+figure+'</div><aside>'+info+(message?'<div class="note '+(warning?'warn':'')+'">'+message+'</div>':'')+'</aside></div><details><summary>'+T('查看代理执行记录','Inspect the tool trace')+' <span>'+c.trace.length+T(' 步',' steps')+'</span></summary>'+c.trace.map(i=>'<div class="step"><b>'+esc(i.tool)+'</b>'+esc(i.detail)+'</div>').join('')+'<p>'+esc(c.answer)+'</p></details>';
  let h=data.summary.horizons;let rows=Object.entries(h).map(([k,x])=>[k+T(' 天','d'),x.n,...['flat','calendar','seasonal','blend'].map(m=>{let s=nf(x.mae[m],2);return x.mae[m]===Math.min(...Object.values(x.mae))?'<em>'+s+'</em>':s}),nf(x.coverage*100,1)+'%']);
  $('metrics').innerHTML='<section><h2>'+T('244 次历史回放 · 平均绝对误差','244 historical forecasts · Mean absolute error')+'</h2>'+table(T(['期限','样本','不变','日历','季节','等权','区间覆盖'],['Term','N','Flat','Calendar','Seasonal','Blend','Coverage']),rows)+'<small>'+T('绿色为每行最低误差。覆盖率指实际值落入等权模型区间的比例。','Green marks the lowest error. Coverage uses the blend’s TGA-based band.')+'</small></section><section><h2>'+T('36 道中英文新题 · 计划完全正确','36 new bilingual prompts · Exact plans')+'</h2>'+[['Qwen',data.routing.llm],[T('规则','Rules'),data.routing.rules]].map(([k,v])=>'<div class="line"><span>'+k+'</span><div class="track"><i style="width:'+v/36*100+'%;background:'+(k==='Qwen'?green:'#7a9692')+'"></i></div><b>'+v+' / 36</b></div>').join('')+'<p>'+T('任务、日期和期限须全部正确。选对工具不代表预测一定准确。','Intent, date and horizon must all match. Correct routing alone says nothing about forecast accuracy.')+'</p></section>';
@@ -147,4 +148,3 @@ function selectCase(i){index=i;current=data.cases[i];display();if(data.live)$('q
 async function ask(event){event.preventDefault();const btn=$('submit');btn.disabled=true;btn.textContent='…';try{const response=await fetch('/ask',{method:'POST',body:JSON.stringify({question:$('q').value})});if(!response.ok)throw Error('Request failed');current=await response.json();index=-1;display()}catch(e){btn.textContent=T('请求失败，重试','Retry')}finally{btn.disabled=false}}
 $('language').onclick=()=>{cn=!cn;display()};display();
 </script></html>
-

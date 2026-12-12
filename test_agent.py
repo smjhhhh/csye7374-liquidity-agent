@@ -88,6 +88,30 @@ class AgentTests(unittest.TestCase):
             self.assertEqual(out["status"],status)
             self.assertNotIn("snapshot",out)
 
+    def test_out_of_scope_forecasts(self):
+        for word in ("SPX", "revenue", "Tesla", "mortgages"):
+            result = self.a.ask(f"Forecast {word} for 10 days from 2026-09-18.")
+            self.assertEqual(result["status"], "unsupported")
+            self.assertNotIn("snapshot", result)
+
+    def test_direction_is_checked_against_original_balance(self):
+        result = self.a.ask("看一下 2026-05-13 那天发布的 10 天净流动性预测，方向猜对了吗？")
+        review = result["review"]
+        self.assertFalse(review["direction_correct"])
+        self.assertAlmostEqual(review["realized_change"], -1.880)
+        self.assertIn("方向判断错误", result["answer"])
+
+    def test_balance_identity_after_wrong_plan(self):
+        q = "2026-09-16 这天，美联储总资产减去 TGA 和隔夜逆回购后还剩多少？"
+        with patch("planner._classify", return_value="forecast"):
+            result = Agent(self.e, url="http://localhost/v1").ask(q)
+        self.assertEqual(result["proposed_plan"]["intent"], "forecast")
+        self.assertEqual(result["plan"]["intent"], "status")
+        self.assertEqual(result["snapshot"]["date"], "2026-09-16")
+        self.assertNotIn("forecast", result)
+        self.assertEqual(self.a.ask(q)["plan"]["intent"], "status")
+        self.assertEqual(self.a.ask(q + "应该买股票吗？")["status"], "unsupported")
+
     def test_paired_replay(self):
         rows, skipped = replay(self.e)
         summary = summarize(self.e,rows,skipped,audit(self.e))

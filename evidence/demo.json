@@ -277,6 +277,10 @@
       {
         "tool": "reconcile",
         "detail": "Signed errors sum to +88.175 bn."
+      },
+      {
+        "tool": "direction",
+        "detail": "Direction matched. Predicted +8.877bn, realized +97.052bn."
       }
     ],
     "unit": "USD bn",
@@ -424,9 +428,12 @@
         "RRP": -0.9249999999999999
       },
       "flat_error": 97.05200000000059,
-      "inside": false
+      "inside": false,
+      "predicted_change": 8.877458833333549,
+      "realized_change": 97.05200000000059,
+      "direction_correct": true
     },
-    "answer": "2026-10-02 realized $5,870.349bn vs forecast $5,782.174bn. Actual minus forecast +88.175bn. WALCL -3.517 / TGA +92.617 / RRP -0.925 (USD bn)."
+    "answer": "2026-10-02 realized $5,870.349bn vs forecast $5,782.174bn. Actual minus forecast +88.175bn. WALCL -3.517 / TGA +92.617 / RRP -0.925 (USD bn). Direction matched. Predicted +8.877bn, realized +97.052bn."
   },
   {
     "question": "Forecast liquidity for 5 days from 2026-12-08.",
