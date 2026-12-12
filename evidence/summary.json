@@ -1,0 +1,57 @@
+{
+  "first": "2025-01-03",
+  "last": "2026-09-25",
+  "fridays": 91,
+  "scored": 244,
+  "omitted": 29,
+  "horizons": {
+    "5": {
+      "n": 81,
+      "calibration_n": 147,
+      "mae": {
+        "flat": 61.31397530864203,
+        "calendar": 57.02856978436219,
+        "seasonal": 45.301654320987716,
+        "blend": 44.17257551769555
+      },
+      "wins": 51,
+      "covered": 42,
+      "coverage": 0.5185185185185185,
+      "largest_miss": "2025-05-30"
+    },
+    "10": {
+      "n": 82,
+      "calibration_n": 146,
+      "mae": {
+        "flat": 90.01882926829273,
+        "calendar": 86.64738429756112,
+        "seasonal": 65.0354146341464,
+        "blend": 64.17944307967488
+      },
+      "wins": 58,
+      "covered": 39,
+      "coverage": 0.47560975609756095,
+      "largest_miss": "2025-05-30"
+    },
+    "15": {
+      "n": 81,
+      "calibration_n": 145,
+      "mae": {
+        "flat": 96.28907407407412,
+        "calendar": 121.10273183909483,
+        "seasonal": 80.64354320987651,
+        "blend": 86.3756788294239
+      },
+      "wins": 48,
+      "covered": 40,
+      "coverage": 0.49382716049382713,
+      "largest_miss": "2025-05-30"
+    }
+  },
+  "naive_join": {
+    "n": 432,
+    "uses_early_tga": 432,
+    "uses_early_walcl": 176,
+    "median_absolute_gap": 20.894999999999527
+  }
+}

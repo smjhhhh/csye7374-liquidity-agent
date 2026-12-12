@@ -1,0 +1,540 @@
+{
+  "model": "Qwen3.5-35B-A3B-Q4_K_M",
+  "temperature": 0,
+  "n": 24,
+  "counts": {
+    "rules": 21,
+    "llm": 23,
+    "fallbacks": 0
+  },
+  "cases": [
+    {
+      "question": "What was net liquidity on 2026-09-18?",
+      "expected": {
+        "intent": "status",
+        "as_of": "2026-09-18",
+        "h": 5
+      },
+      "rules": {
+        "intent": "status",
+        "as_of": "2026-09-18",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": false
+    },
+    {
+      "question": "当前的净流动性水平是多少？",
+      "expected": {
+        "intent": "status",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "status",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "status",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Show me the most recent liquidity snapshot.",
+      "expected": {
+        "intent": "status",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "status",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "status",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "截至2026-09-18，净流动性由哪些余额构成？",
+      "expected": {
+        "intent": "status",
+        "as_of": "2026-09-18",
+        "h": 5
+      },
+      "rules": {
+        "intent": "status",
+        "as_of": "2026-09-18",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "status",
+        "as_of": "2026-09-18",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "What drove the 5-day change on 2026-09-18?",
+      "expected": {
+        "intent": "drivers",
+        "as_of": "2026-09-18",
+        "h": 5
+      },
+      "rules": {
+        "intent": "drivers",
+        "as_of": "2026-09-18",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "drivers",
+        "as_of": "2026-09-18",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "截至2026-09-18，过去5天净流动性为什么变化？",
+      "expected": {
+        "intent": "drivers",
+        "as_of": "2026-09-18",
+        "h": 5
+      },
+      "rules": {
+        "intent": "drivers",
+        "as_of": "2026-09-18",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "drivers",
+        "as_of": "2026-09-18",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Which component accounted for most of the 15-day swing in liquidity?",
+      "expected": {
+        "intent": "drivers",
+        "as_of": null,
+        "h": 15
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "drivers",
+        "as_of": null,
+        "h": 15,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "过去十个工作日净流动性变动的归因是什么？",
+      "expected": {
+        "intent": "drivers",
+        "as_of": null,
+        "h": 10
+      },
+      "rules": {
+        "intent": "drivers",
+        "as_of": null,
+        "h": 10,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "drivers",
+        "as_of": null,
+        "h": 10,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Forecast liquidity for 10 weekdays from 2026-09-18.",
+      "expected": {
+        "intent": "forecast",
+        "as_of": "2026-09-18",
+        "h": 10
+      },
+      "rules": {
+        "intent": "forecast",
+        "as_of": "2026-09-18",
+        "h": 10,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "forecast",
+        "as_of": "2026-09-18",
+        "h": 10,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Forecast liquidity for 5 days from 2026-12-08.",
+      "expected": {
+        "intent": "forecast",
+        "as_of": "2026-12-08",
+        "h": 5
+      },
+      "rules": {
+        "intent": "forecast",
+        "as_of": "2026-12-08",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "forecast",
+        "as_of": "2026-12-08",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "请预测未来15天的流动性。",
+      "expected": {
+        "intent": "forecast",
+        "as_of": null,
+        "h": 15
+      },
+      "rules": {
+        "intent": "forecast",
+        "as_of": null,
+        "h": 15,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "forecast",
+        "as_of": null,
+        "h": 15,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "从2026-09-18出发，十个工作日后净流动性会是多少？",
+      "expected": {
+        "intent": "forecast",
+        "as_of": "2026-09-18",
+        "h": 10
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "forecast",
+        "as_of": "2026-09-18",
+        "h": 10,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Review the 10-day forecast made on 2026-09-18.",
+      "expected": {
+        "intent": "review",
+        "as_of": "2026-09-18",
+        "h": 10
+      },
+      "rules": {
+        "intent": "review",
+        "as_of": "2026-09-18",
+        "h": 10,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "review",
+        "as_of": "2026-09-18",
+        "h": 10,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "复盘2026-09-18发出的5天流动性预测。",
+      "expected": {
+        "intent": "review",
+        "as_of": "2026-09-18",
+        "h": 5
+      },
+      "rules": {
+        "intent": "review",
+        "as_of": "2026-09-18",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "review",
+        "as_of": "2026-09-18",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "How far off was the 15-day liquidity projection issued on 2026-09-18?",
+      "expected": {
+        "intent": "review",
+        "as_of": "2026-09-18",
+        "h": 15
+      },
+      "rules": {
+        "intent": "forecast",
+        "as_of": "2026-09-18",
+        "h": 15,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "review",
+        "as_of": "2026-09-18",
+        "h": 15,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "2026-09-18发布的十天预测误差是多少？",
+      "expected": {
+        "intent": "review",
+        "as_of": "2026-09-18",
+        "h": 10
+      },
+      "rules": {
+        "intent": "review",
+        "as_of": "2026-09-18",
+        "h": 10,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "review",
+        "as_of": "2026-09-18",
+        "h": 10,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Compare liquidity on 2026-09-18 and 2026-09-25.",
+      "expected": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "预测未来7个工作日净流动性。",
+      "expected": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Review the 5-day forecast.",
+      "expected": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "截至2026-02-30流动性有多少？",
+      "expected": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Should I buy SPY based on liquidity?",
+      "expected": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "流动性下降时应不应该做空？",
+      "expected": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "How liquid is the order book for this stock?",
+      "expected": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "明天天气怎么样？",
+      "expected": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    }
+  ]
+}

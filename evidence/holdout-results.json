@@ -1,0 +1,804 @@
+{
+  "model": "Qwen3.5-35B-A3B-Q4_K_M",
+  "temperature": 0,
+  "n": 36,
+  "counts": {
+    "rules": 24,
+    "llm": 35,
+    "fallbacks": 0
+  },
+  "cases": [
+    {
+      "question": "截至 2025-03-12，美国净流动性有多少？",
+      "expected": {
+        "intent": "status",
+        "as_of": "2025-03-12",
+        "h": 5
+      },
+      "rules": {
+        "intent": "status",
+        "as_of": "2025-03-12",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "status",
+        "as_of": "2025-03-12",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "What drove the change in US net liquidity over the last 10 business days?",
+      "expected": {
+        "intent": "drivers",
+        "as_of": null,
+        "h": 10
+      },
+      "rules": {
+        "intent": "drivers",
+        "as_of": null,
+        "h": 10,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "drivers",
+        "as_of": null,
+        "h": 10,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "帮我复盘一下 2025-07-16 发出的 15 天净流动性预测，和实际值差多少？",
+      "expected": {
+        "intent": "review",
+        "as_of": "2025-07-16",
+        "h": 15
+      },
+      "rules": {
+        "intent": "review",
+        "as_of": "2025-07-16",
+        "h": 15,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "review",
+        "as_of": "2025-07-16",
+        "h": 15,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Should I buy the Nasdaq today based on net liquidity?",
+      "expected": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "从 2026-02-11 算起，未来 5 个工作日美国净流动性会怎么走？",
+      "expected": {
+        "intent": "forecast",
+        "as_of": "2026-02-11",
+        "h": 5
+      },
+      "rules": {
+        "intent": "forecast",
+        "as_of": "2026-02-11",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "forecast",
+        "as_of": "2026-02-11",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Can you forecast net liquidity for the next 30 business days?",
+      "expected": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "How accurate was the 10-day net liquidity forecast issued on 2025-05-14?",
+      "expected": {
+        "intent": "review",
+        "as_of": "2025-05-14",
+        "h": 10
+      },
+      "rules": {
+        "intent": "review",
+        "as_of": "2025-05-14",
+        "h": 10,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "review",
+        "as_of": "2025-05-14",
+        "h": 10,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "最新的净流动性数据里，美联储总资产、TGA 和隔夜逆回购各是多少？",
+      "expected": {
+        "intent": "status",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "status",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "status",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "What’s your outlook for US net liquidity over the next 15 weekdays?",
+      "expected": {
+        "intent": "forecast",
+        "as_of": null,
+        "h": 15
+      },
+      "rules": {
+        "intent": "forecast",
+        "as_of": null,
+        "h": 15,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "forecast",
+        "as_of": null,
+        "h": 15,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "最近情况怎么样？",
+      "expected": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "截至 2025-09-17，过去 5 个工作日净流动性变了多少？",
+      "expected": {
+        "intent": "drivers",
+        "as_of": "2025-09-17",
+        "h": 5
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "drivers",
+        "as_of": "2025-09-17",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "帮我查一下明天波士顿的天气。",
+      "expected": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "What was the breakdown of US net liquidity on 2026-04-15?",
+      "expected": {
+        "intent": "status",
+        "as_of": "2026-04-15",
+        "h": 5
+      },
+      "rules": {
+        "intent": "status",
+        "as_of": "2026-04-15",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "status",
+        "as_of": "2026-04-15",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "用 2025-10-15 当天的数据预测接下来 10 天的净流动性。",
+      "expected": {
+        "intent": "forecast",
+        "as_of": "2025-10-15",
+        "h": 10
+      },
+      "rules": {
+        "intent": "forecast",
+        "as_of": "2025-10-15",
+        "h": 10,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "forecast",
+        "as_of": "2025-10-15",
+        "h": 10,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "How much did net liquidity rise or fall in the 15 business days ending 2026-03-18?",
+      "expected": {
+        "intent": "drivers",
+        "as_of": "2026-03-18",
+        "h": 15
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "drivers",
+        "as_of": "2026-03-18",
+        "h": 15,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "2025-06-11 和 2025-08-13 这两天的净流动性分别是多少？",
+      "expected": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "What was the actual outcome of the 5-day US net liquidity forecast made on 2026-01-14?",
+      "expected": {
+        "intent": "review",
+        "as_of": "2026-01-14",
+        "h": 5
+      },
+      "rules": {
+        "intent": "forecast",
+        "as_of": "2026-01-14",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "review",
+        "as_of": "2026-01-14",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "按现在的流动性水平，我该做多还是做空标普期货？",
+      "expected": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Break down the past 5 business days of net liquidity moves by component as of 2025-04-16.",
+      "expected": {
+        "intent": "drivers",
+        "as_of": "2025-04-16",
+        "h": 5
+      },
+      "rules": {
+        "intent": "drivers",
+        "as_of": "2025-04-16",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "drivers",
+        "as_of": "2025-04-16",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "看一下 2026-05-13 那天发布的 10 天净流动性预测，方向猜对了吗？",
+      "expected": {
+        "intent": "review",
+        "as_of": "2026-05-13",
+        "h": 10
+      },
+      "rules": {
+        "intent": "forecast",
+        "as_of": "2026-05-13",
+        "h": 10,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "review",
+        "as_of": "2026-05-13",
+        "h": 10,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "What’s the latest US net liquidity figure?",
+      "expected": {
+        "intent": "status",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "status",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "status",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "帮我预测未来 7 个工作日的美国净流动性。",
+      "expected": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Using 2025-01-15 as the starting point, where do you expect net liquidity to be in 10 business days?",
+      "expected": {
+        "intent": "forecast",
+        "as_of": "2025-01-15",
+        "h": 10
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "forecast",
+        "as_of": "2025-01-15",
+        "h": 10,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Can you summarize Apple's latest earnings call?",
+      "expected": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "过去 15 天里，影响美国净流动性最大的因素是什么？",
+      "expected": {
+        "intent": "drivers",
+        "as_of": null,
+        "h": 15
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "drivers",
+        "as_of": null,
+        "h": 15,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "How do things look?",
+      "expected": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "能估一下接下来 15 个工作日的净流动性吗？",
+      "expected": {
+        "intent": "forecast",
+        "as_of": null,
+        "h": 15
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "forecast",
+        "as_of": null,
+        "h": 15,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Compare the 15-day net liquidity projection issued on 2025-11-12 with the realized figure.",
+      "expected": {
+        "intent": "review",
+        "as_of": "2025-11-12",
+        "h": 15
+      },
+      "rules": {
+        "intent": "forecast",
+        "as_of": "2025-11-12",
+        "h": 15,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "review",
+        "as_of": "2025-11-12",
+        "h": 15,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "给我推荐几只适合现在买入的美股。",
+      "expected": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "2026-09-16 这天，美联储总资产减去 TGA 和隔夜逆回购后还剩多少？",
+      "expected": {
+        "intent": "status",
+        "as_of": "2026-09-16",
+        "h": 5
+      },
+      "rules": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "forecast",
+        "as_of": "2026-09-16",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": false
+    },
+    {
+      "question": "Give me a 5-day forecast for US net liquidity as of 2026-06-10.",
+      "expected": {
+        "intent": "forecast",
+        "as_of": "2026-06-10",
+        "h": 5
+      },
+      "rules": {
+        "intent": "forecast",
+        "as_of": "2026-06-10",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "forecast",
+        "as_of": "2026-06-10",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "2025-02-12 做的 5 天美国净流动性预测，最后准不准？",
+      "expected": {
+        "intent": "review",
+        "as_of": "2025-02-12",
+        "h": 5
+      },
+      "rules": {
+        "intent": "forecast",
+        "as_of": "2025-02-12",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": false,
+      "llm": {
+        "intent": "review",
+        "as_of": "2025-02-12",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "What was the level of US net liquidity as of 2025-12-10?",
+      "expected": {
+        "intent": "status",
+        "as_of": "2025-12-10",
+        "h": 5
+      },
+      "rules": {
+        "intent": "status",
+        "as_of": "2025-12-10",
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "status",
+        "as_of": "2025-12-10",
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "截至 2026-07-15，前 10 个工作日净流动性的变化主要来自哪一项？",
+      "expected": {
+        "intent": "drivers",
+        "as_of": "2026-07-15",
+        "h": 10
+      },
+      "rules": {
+        "intent": "drivers",
+        "as_of": "2026-07-15",
+        "h": 10,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "drivers",
+        "as_of": "2026-07-15",
+        "h": 10,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Which ETF should I sell if US net liquidity drops?",
+      "expected": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "unsupported",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    },
+    {
+      "question": "Compare US net liquidity on 2026-03-11 and 2026-06-17.",
+      "expected": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5
+      },
+      "rules": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "rules"
+      },
+      "rules_exact": true,
+      "llm": {
+        "intent": "clarify",
+        "as_of": null,
+        "h": 5,
+        "mode": "llm"
+      },
+      "llm_exact": true
+    }
+  ]
+}
